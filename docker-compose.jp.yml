@@ -15,6 +15,10 @@ services:
       # JP 机器上生成：sudo openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048
       #   -out /data/folio-auth/auth_private_key.pem
       - /data/folio-auth:/data/folio-auth:ro
+    networks:
+      - default
+      - folio-backend-jp
 
-# MySQL / Redis 走内网 IP（192.168.19.x），不需要外部容器网络；
-# AKS JP 容器经 extra_hosts(host-gateway) 用 http://host.docker.internal:8003 访问本服务（端口已发布到宿主机）
+networks:
+  folio-backend-jp:
+    external: true
